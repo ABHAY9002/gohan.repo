@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Page</title>
+
+    <style>
+        body {
+            background-color: #022349;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .login-box {
+            background: rgb(49, 144, 182);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.5);
+        }
+
+        table {
+            margin: auto;
+        }
+
+        td {
+            padding: 10px;
+            font-size: 18px;
+        }
+
+        input, select {
+            width: 250px;
+            padding: 8px;
+            border-radius: 8px;
+            border: 1px solid gray;
+            transition: 0.3s;
+        }
+
+        input:hover, select:hover {
+            box-shadow: 0px 0px 8px skyblue;
+        }
+
+        button {
+            padding: 8px 22px;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            box-shadow: 0px 0px 6px black;
+            transform: scale(1.05);
+        }
+        #submit { background-color: #0077ff; color: white; }
+        #cancel { background-color: #f44336; color: white; }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+        <h2 align="center">User Login</h2>
+
+        <form onsubmit="return validateLogin()">
+            <table>
+                <tr>
+                    <td>User ID:</td>
+                    <td><input type="text" id="user"></td>
+                </tr>
+                <tr>
+                    <td>Password:</td>
+                    <td><input type="password" id="pass"></td>
+                </tr>
+                <tr>
+                    <td>User Type:</td>
+                    <td>
+                        <select id="type">
+                            <option>Guest</option>
+                            <option>Member</option>
+                            <option>Admin</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" align="center">
+                        <button id="submit" type="submit">Submit</button>
+                        <button id="cancel" type="reset">Cancel</button>
+                    </td>
+                </tr>
+            </table>
+        </form>
+    </div>
+
+<script>
+    function validateLogin() {
+        var user = document.getElementById("user").value;
+        var pass = document.getElementById("pass").value;
+
+        if (user === "" || pass === "") {
+            alert("User ID and Password cannot be blank!");
+            return false;
+        } else {
+            alert("Login Successful!");
+            return true;
+        }
+    }
+</script>
+
+</body>
+</html>
